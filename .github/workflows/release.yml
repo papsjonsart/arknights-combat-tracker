@@ -1,0 +1,40 @@
+name: Release module
+
+# Runs when you publish a release on GitHub. It builds module.zip and attaches it,
+# together with module.json, to that release. The version and download links inside
+# module.json are filled in automatically from the release's tag (for example v1.10.0).
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v4
+
+      - name: Set the version and links from the tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          jq --arg version "$VERSION" \
+             --arg manifest "https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/module.json" \
+             --arg download "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/module.zip" \
+             '.version = $version | .manifest = $manifest | .download = $download' \
+             module.json > module.tmp
+          mv module.tmp module.json
+          cat module.json
+
+      - name: Build module.zip
+        run: zip -r module.zip module.json scripts styles lang images
+
+      - name: Attach to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            module.json
+            module.zip
