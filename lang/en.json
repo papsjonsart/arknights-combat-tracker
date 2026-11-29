@@ -1,0 +1,168 @@
+{
+  "AKCT": {
+    "Round": "Round",
+    "Begin": "Begin",
+    "Previous": "Previous turn",
+    "Next": "Next turn",
+    "EndTurn": "End turn",
+    "EndCombat": "End combat",
+    "RollAll": "Roll initiative for everyone",
+    "RollNpcs": "Roll initiative for NPCs",
+    "PrevRound": "Previous round",
+    "NextRound": "Next round",
+    "Tool": {
+      "Hide": "Hide combatant",
+      "Show": "Reveal combatant",
+      "MarkDefeated": "Mark defeated",
+      "MarkAlive": "Mark not defeated",
+      "Ping": "Ping token",
+      "PingInvisible": "That token isn't visible on the canvas.",
+      "Roll": "Roll initiative"
+    },
+    "Menu": {
+      "EditPortrait": "Edit portrait",
+      "BarColor": "Edit top bar color",
+      "SetLogo": "Set class logo",
+      "RemoveLogo": "Remove class logo",
+      "Update": "Update combatant",
+      "ClearInitiative": "Clear initiative",
+      "Reroll": "Re-roll initiative",
+      "TempHp": "Add temporary HP",
+      "Remove": "Remove combatant"
+    },
+    "TempHp": {
+      "Title": "Add temporary HP: {name}",
+      "Label": "Temporary HP",
+      "Apply": "Apply"
+    },
+    "Portrait": {
+      "Title": "Portrait: {name}",
+      "X": "Horizontal position",
+      "Y": "Vertical position",
+      "Zoom": "Zoom",
+      "Save": "Save",
+      "Reset": "Use Default",
+      "Cancel": "Cancel"
+    },
+    "Settings": {
+      "Enabled": {
+        "Name": "General: Show combat tracker",
+        "Hint": "Show the deployment-style tracker at the top of the screen while a combat is active. Applies to everyone."
+      },
+      "TopOffset": {
+        "Name": "Layout: Distance from top (px)",
+        "Hint": "Move the tracker down if it overlaps other interface elements. Applies to everyone."
+      },
+      "Scale": {
+        "Name": "Layout: Tracker size (%)",
+        "Hint": "Scale the tracker up or down. Applies to everyone."
+      },
+      "Art": {
+        "Name": "Cards: Artwork",
+        "Hint": "Which image to show on each card. Applies to everyone.",
+        "Token": "Token image",
+        "Actor": "Actor portrait"
+      },
+      "PortraitX": {
+        "Name": "Cards: Default portrait position, horizontal (%)",
+        "Hint": "Used for enemies and for characters without their own setting. Right-click a player character's card to set its own."
+      },
+      "PortraitY": {
+        "Name": "Cards: Default portrait position, vertical (%)",
+        "Hint": "0 anchors the image to the top of the card, 50 keeps the original centered framing, 100 anchors to the bottom."
+      },
+      "PortraitZoom": {
+        "Name": "Cards: Default portrait zoom (%)",
+        "Hint": "100 means no zoom."
+      },
+      "ColorPlayer": {
+        "Name": "Colors: Top bar, player characters",
+        "Hint": "Color of the glowing bar above the initiative number. Default for everyone; players can pick their own character's color by right-clicking its card."
+      },
+      "ColorFriendly": {
+        "Name": "Colors: Top bar, friendly tokens",
+        "Hint": "Color of the initiative top bar for friendly tokens."
+      },
+      "ColorNeutral": {
+        "Name": "Colors: Top bar, neutral tokens",
+        "Hint": "Color of the initiative top bar for neutral and secret tokens."
+      },
+      "ColorHostile": {
+        "Name": "Colors: Top bar, hostile tokens",
+        "Hint": "Color of the initiative top bar for hostile tokens."
+      },
+      "Hp": {
+        "Name": "Health: Who sees health bars",
+        "Hint": "Who players can see real health bars for. Game Masters and owners always see them. Hidden health shows as a full red bar.",
+        "Friendly": "Player characters and friendly tokens",
+        "All": "Everyone",
+        "None": "Nobody"
+      },
+      "TimerEnabled": {
+        "Name": "Turns: Turn timer",
+        "Hint": "Show a countdown as the bottom bar of the round panel."
+      },
+      "TimerSeconds": {
+        "Name": "Turns: Timer length (seconds)",
+        "Hint": "How long each turn lasts."
+      },
+      "TimerAutoSkip": {
+        "Name": "Turns: Skip the turn when time runs out",
+        "Hint": "Move on to the next turn automatically when the timer reaches zero. Turn this off to only show the countdown."
+      },
+      "ControlHover": {
+        "Name": "Colors: Turn panel hover",
+        "Hint": "Color the turn panel buttons turn when you hover over them. Applies to everyone."
+      },
+      "AutoClassLogo": {
+        "Name": "Cards: Pick the class logo automatically",
+        "Hint": "Use the images in the module's images/class folder, chosen from each actor's class (Caster, Defender, Guard, Marksman, Medic, Specialist, Supporter, Vanguard). A logo set by hand on a character always wins."
+      },
+      "ClassPath": {
+        "Name": "Cards: Where the class is stored (optional)",
+        "Hint": "If the class isn't found automatically, type the field on the actor that holds it, for example system.details.class. Leave empty to search automatically."
+      },
+      "TurnControl": {
+        "Name": "Turns: Previous / next turn buttons for players",
+        "Hint": "Players always see the buttons. This decides when they work.",
+        "All": "Any player, any time",
+        "Own": "Only on their own turn",
+        "Gm": "Game Master only (players only get End turn)"
+      },
+      "RotateOrder": {
+        "Name": "Layout: Keep the active turn on the right",
+        "Hint": "The active card stays on the far right, and stays visible there even while you drag the tracker sideways. When a turn ends, that card moves to the far left and the order shifts along, so the order cycles. Off keeps every card in place with the lowest initiative on the left. On by default. Applies to everyone."
+      },
+      "GroupEnemies": {
+        "Name": "Cards: Group identical enemies",
+        "Hint": "Combine combatants that are the same actor, with the same initiative and the same hostility, into one card with a count like ×3 beside the initiative. The health bar shows their total health. Hide, defeat and remove act on the whole group. Applies to everyone."
+      },
+      "ManualClassLogo": {
+        "Name": "Cards: Allow choosing a class logo by hand",
+        "Hint": "Adds “Set class logo” and “Remove class logo” to the right-click menu of a player's card, and lets a logo picked that way replace the automatic one. Off by default: logos come from the class. Applies to everyone."
+      }
+    },
+    "Color": {
+      "Title": "Top bar color: {name}",
+      "Label": "Color"
+    },
+    "TimerLabel": "Time",
+    "LogoPlaceholder": "No class logo yet. Right-click this card and choose “Set class logo”.",
+    "Enemy": "Enemy",
+    "NoGM": "No Game Master is online to change the turn.",
+    "HpMenu": {
+      "Name": "Health bar colors",
+      "Label": "Edit health colors",
+      "Hint": "Choose the colors the health bar changes to, and the percentages where it changes. Add as many as you like.",
+      "Title": "Health bar colors",
+      "Intro": "Each row is a color that starts at a health percentage and lasts until the next row. Example: 100% white, 80% green, 50% yellow, 0% red means 100% white, 99% to 80% green, 79% to 50% yellow, and 49% to 0% red.",
+      "From": "From",
+      "Add": "Add a color",
+      "Remove": "Remove",
+      "Reset": "Reset to default",
+      "Save": "Save",
+      "Enemies": "Use these colors for enemy health bars too (otherwise enemies stay red)"
+    },
+    "LogoPlaceholderAuto": "No class logo: this actor's class couldn't be found. If you know where your game system stores the class, set it in the module settings (Cards: Where the class is stored)."
+  }
+}

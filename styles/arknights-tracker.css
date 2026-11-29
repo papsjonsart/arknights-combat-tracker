@@ -1,0 +1,834 @@
+.akct-root {
+  --akct-top: 8px;
+  --akct-scale: 1;
+  --akct-card-h: 132px;
+  --akct-drop: 11px;
+  --akct-art-x: 50%;
+  --akct-art-y: 50%;
+  --akct-art-zoom: 1;
+  --akct-tone-player: #36c5f4;
+  --akct-tone-friendly: #6fdc8c;
+  --akct-tone-neutral: #fae100;
+  --akct-tone-hostile: #ff4a3d;
+  --akct-ink: #1c1d21;
+  --akct-line: rgba(255, 255, 255, 0.18);
+  --akct-muted: #d4d6dc;
+  --akct-white: #f4f4f2;
+  --akct-yellow: #fae100;
+  --akct-red: #ff4a3d;
+  --akct-btn-hover: #faf9f6;
+  --akct-init-size: 18px;
+
+  position: fixed;
+  top: var(--akct-top);
+  left: 50%;
+  transform: translateX(-50%) scale(var(--akct-scale));
+  transform-origin: top center;
+  z-index: 49;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+  font-family: "Bahnschrift", "DIN Alternate", "Rajdhani", "Arial Narrow", var(--font-primary), sans-serif;
+}
+
+.akct-root[hidden] {
+  display: none;
+}
+
+.akct-root > * {
+  pointer-events: auto;
+}
+
+/* Bar: the cards sit side by side with no strip behind them.
+   The active card drops into the room below. */
+
+.akct-bar {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+}
+
+/* Soft white vertical dividers, white all the way up to the top edge */
+
+.akct-slot::after,
+.akct-controls::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.9) 70%,
+    transparent
+  );
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+  opacity: 0.65;
+}
+
+.akct-slot::after {
+  right: -2px;
+}
+
+.akct-controls::before {
+  left: -2px;
+}
+
+.akct-slot:last-child::after {
+  display: none;
+}
+
+/* Round panel: sits at the left end of the tracker. A dark box with the round icon and number on top,
+   and the turn timer as the bottom bar. */
+
+.akct-round {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  box-sizing: border-box;
+  margin-right: 6px;
+  min-width: 132px;
+  color: var(--akct-white);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(100% - 8px), calc(100% - 8px) 100%,
+    0 100%
+  );
+}
+
+.akct-round-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 12px;
+  background: rgba(20, 21, 24, 0.82);
+}
+
+.akct-round-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+  color: var(--akct-ink);
+  text-shadow: none;
+  background: var(--akct-white);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.akct-round-num {
+  flex: 1 1 auto;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.akct-round-nav {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.akct-round-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--akct-white);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  opacity: 0.75;
+  cursor: pointer;
+  outline: none;
+}
+
+.akct-round-btn:hover,
+.akct-round-btn:focus-visible {
+  opacity: 1;
+}
+
+.akct-round-btn.is-disabled {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
+.akct-timer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 14px 6px;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--akct-white);
+  background: rgba(8, 9, 11, 0.88);
+}
+
+.akct-timer b {
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.akct-timer-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.akct-timer-bar > i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--akct-white);
+}
+
+.akct-timer.is-low {
+  color: var(--akct-red);
+}
+
+.akct-timer.is-low .akct-timer-bar > i {
+  background: var(--akct-red);
+}
+
+/* Track: cards sit flush against each other */
+
+.akct-track {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  max-width: min(72vw, 1000px);
+  padding-bottom: calc(var(--akct-drop) + 3px); /* room for the drop animation's overshoot */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--akct-line) transparent;
+}
+
+/* Dragging the tracker sideways */
+.akct-track.is-dragging,
+.akct-track.is-dragging * {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.akct-slot {
+  --tone: var(--akct-tone-neutral);
+  --akct-art-filter: none;
+  --akct-dim: 0.15;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 118px;
+  height: var(--akct-card-h);
+  cursor: pointer;
+  outline: none;
+}
+
+.akct-slot.tone-player   { --tone: var(--akct-tone-player); }
+.akct-slot.tone-friendly { --tone: var(--akct-tone-friendly); }
+.akct-slot.tone-neutral  { --tone: var(--akct-tone-neutral); }
+.akct-slot.tone-hostile  { --tone: var(--akct-tone-hostile); }
+
+.akct-slot:hover {
+  --akct-dim: 0;
+}
+
+.akct-slot.is-active {
+  --akct-art-filter: none;
+  --akct-dim: 0;
+  z-index: 1;
+  transform: translateY(var(--akct-drop));
+}
+
+/* On the turn change the card eases down with a tiny overshoot */
+.akct-slot.is-active.is-new {
+  animation: akct-drop 0.4s ease-out;
+}
+
+@keyframes akct-drop {
+  0%   { transform: translateY(0); }
+  60%  { transform: translateY(14px); }
+  100% { transform: translateY(var(--akct-drop)); }
+}
+
+.akct-slot.is-active .akct-card {
+  outline: 1px solid rgba(255, 255, 255, 0.6);
+  outline-offset: -1px;
+}
+
+.akct-slot:focus-visible .akct-card {
+  outline: 2px solid var(--akct-white);
+  outline-offset: -2px;
+}
+
+.akct-slot.is-hidden {
+  opacity: 0.55;
+}
+
+/* Card: the portrait and the dark backdrop behind it fade together with the card opacity setting.
+   The initiative boxes, name and health bar are not affected. */
+
+.akct-card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: rgba(20, 21, 24, 0.55);
+}
+
+.akct-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: #000;
+  opacity: var(--akct-dim);
+  transition: opacity 0.15s ease-out;
+}
+
+.akct-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--akct-art-x) var(--akct-art-y);
+  transform: scale(var(--akct-art-zoom));
+  transform-origin: var(--akct-art-x) var(--akct-art-y);
+  border: none;
+  filter: var(--akct-art-filter);
+}
+
+/* Initiative: one horizontal plate centered on the top edge of the card. The white class box and the dark
+   number box sit side by side, connected, inside a container with a fixed height and hidden overflow, so
+   nothing inside can grow past it. The glowing top line uses the side color (or a player's own color). */
+
+.akct-init {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  height: 32px;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  overflow: hidden;
+  color: rgba(244, 244, 242, 0.95);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+.akct-init::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--tone), transparent);
+  opacity: 0.45;
+}
+
+.akct-init::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--tone);
+}
+
+.akct-init-logo,
+.akct-init-num {
+  box-sizing: border-box;
+  flex: none;
+  height: 32px;
+}
+
+.akct-init-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  padding: 3px;
+  color: var(--akct-ink);
+  text-shadow: none;
+  background: rgba(236, 236, 234, 0.95);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 4px));
+}
+
+.akct-init-logo img {
+  display: block;
+  object-fit: contain;
+  border: none;
+}
+
+/* No logo picked yet: dimmed image icon */
+.akct-init-logo.is-placeholder {
+  font-size: 16px;
+  color: rgba(28, 29, 33, 0.5);
+}
+
+.akct-init-roll {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.1s ease-out;
+}
+
+.akct-init-roll:hover,
+.akct-init-roll:focus-visible {
+  transform: scale(1.2);
+}
+
+.akct-init-num {
+  min-width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px 3px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  background: rgba(20, 21, 24, 0.72);
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(100% - 5px), calc(100% - 5px) 100%,
+    0 100%
+  );
+}
+
+/* Name appears on hover or keyboard focus only */
+
+.akct-name {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 12px;
+  z-index: 4;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--akct-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+
+.akct-slot:hover .akct-name,
+.akct-slot:focus-visible .akct-name {
+  opacity: 1;
+}
+
+/* Bottom bar: health fill, with its glow cast up over the portrait */
+
+.akct-hp {
+  --glow-c: 255, 255, 255;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 5px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.akct-hp > i {
+  position: relative;
+  display: block;
+  height: 100%;
+  background: rgb(var(--glow-c));
+  box-shadow: 0 0 5px 1px rgba(var(--glow-c), 0.4);
+  transition: width 0.25s ease-out;
+}
+
+.akct-hp > i::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 16px;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(var(--glow-c), 0.25), transparent);
+}
+
+
+/* Health hidden from this player: full red bar that doesn't reflect real HP */
+.akct-hp.is-masked   { --glow-c: 255, 74, 61; }
+
+/* Enemies: always red. Where health is visible (the GM) the bar still moves with HP. */
+.akct-hp.is-enemy    { --glow-c: 255, 74, 61; }
+
+/* No health data on the actor: dim white */
+.akct-hp.is-plain > i {
+  opacity: 0.4;
+}
+
+/* The active card glows stronger and higher */
+.akct-slot.is-active .akct-hp > i {
+  box-shadow: 0 0 16px 4px rgba(var(--glow-c), 0.95);
+}
+
+.akct-slot.is-active .akct-hp > i::before {
+  height: 50px;
+  background: linear-gradient(to top, rgba(var(--glow-c), 0.85), transparent);
+}
+
+/* Defeated: enemies get a red tint, everyone else is greyed out */
+
+.akct-slot.is-defeated {
+  --akct-art-filter: grayscale(1) brightness(0.5);
+  --akct-dim: 0;
+}
+
+.akct-slot.is-defeated .akct-hp {
+  opacity: 0.4;
+}
+
+.akct-slot.is-defeated.tone-hostile {
+  --akct-art-filter: saturate(0.6) brightness(0.75);
+  --akct-dim: 0;
+}
+
+.akct-slot.is-defeated.tone-hostile .akct-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(235, 30, 24, 0.5);
+}
+
+/* Turn-start sweep */
+
+.akct-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+.akct-slot.is-new .akct-flash {
+  animation: akct-sweep 0.6s ease-out 1;
+}
+
+@keyframes akct-sweep {
+  to { transform: translateX(120%); }
+}
+
+/* Hover tools: icons only, no background, in a row, drawn over the portrait */
+
+.akct-tools {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease-out;
+}
+
+.akct-slot:hover .akct-tools,
+.akct-slot:focus-within .akct-tools {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.akct-tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  font-size: 14px;
+  color: var(--akct-white);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 6px rgba(0, 0, 0, 0.8);
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.1s ease-out;
+}
+
+.akct-tool:hover,
+.akct-tool:focus-visible {
+  transform: scale(1.2);
+}
+
+.akct-tool.is-on {
+  color: var(--akct-red);
+}
+
+/* Turn Panel: a vertical column of buttons touching each other, flush with the right edge of the strip.
+   Foundry's own button hover/focus effects (the yellow glow) are overridden in every state. */
+
+.akct-controls {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  width: 36px;
+  height: var(--akct-card-h);
+}
+
+.akct-root button.akct-btn,
+.akct-root button.akct-btn:focus,
+.akct-root button.akct-btn:active {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--akct-white);
+  background: rgba(28, 29, 33, 0.88);
+  border: none;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--akct-line);
+  text-shadow: none;
+  outline: none;
+  cursor: pointer;
+  transition: none;
+  /* Stop Foundry's own button theme from supplying its hover/focus colors */
+  --button-hover-background-color: var(--akct-btn-hover);
+  --button-hover-text-color: var(--akct-ink);
+  --button-hover-border-color: transparent;
+  --button-focus-outline-color: transparent;
+}
+
+.akct-root button.akct-btn:last-child {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+
+.akct-root button.akct-btn:hover,
+.akct-root button.akct-btn:focus-visible,
+.akct-root button.akct-btn:active,
+.akct-root button.akct-btn.is-primary {
+  color: var(--akct-ink) !important;
+  background: var(--akct-btn-hover) !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  outline: none !important;
+}
+
+.akct-root button.akct-btn i {
+  text-shadow: none;
+}
+
+/* Buttons players can see but can't use right now */
+.akct-root button.akct-btn.is-disabled,
+.akct-root button.akct-btn.is-disabled:hover,
+.akct-root button.akct-btn.is-disabled:focus-visible {
+  color: var(--akct-white) !important;
+  background: rgba(28, 29, 33, 0.88) !important;
+  box-shadow: inset 0 0 0 1px var(--akct-line) !important;
+  opacity: 0.4;
+  cursor: default;
+}
+
+.akct-portrait-form .form-fields output {
+  flex: 0 0 3ch;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .akct-art,
+  .akct-card::before,
+  .akct-init-roll,
+  .akct-name,
+  .akct-tools,
+  .akct-tool,
+  .akct-hp > i {
+    transition: none;
+  }
+  .akct-slot.is-new .akct-flash,
+  .akct-slot.is-active.is-new {
+    animation: none;
+  }
+}
+
+
+/* Health colors window and initiative prompt */
+
+.akct-hp-menu-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 2px;
+}
+
+.akct-hp-preview {
+  display: flex;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.akct-hp-preview > div {
+  flex-basis: 0;
+}
+
+.akct-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.akct-tier {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.akct-tier input[type="color"] {
+  flex: none;
+  width: 44px;
+  height: 28px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.akct-tier input[type="number"] {
+  flex: none;
+  width: 64px;
+  text-align: center;
+}
+
+.akct-tier .range {
+  flex: 1;
+  opacity: 0.75;
+}
+
+.akct-tier button.icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.akct-tier-enemies {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+/* Group tile: the number of identical enemies. Plain number, same size as the initiative number. */
+
+.akct-count {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  z-index: 5;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  color: rgba(244, 244, 242, 0.95);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 6px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+/* Keep the active turn on the right: the active card stays pinned to the right edge while the rest of
+   the tracker is dragged sideways. The track gets a little headroom so the round divider can reach above
+   the cards. */
+
+.akct-track {
+  margin-top: -12px;
+  padding-top: 12px;
+}
+
+.akct-track.is-rotate .akct-slot.is-active {
+  position: sticky;
+  right: 0;
+  z-index: 7;
+}
+
+/* The active card has a solid background, so other cards sliding underneath it can't show through */
+.akct-slot.is-active .akct-card {
+  background-color: rgb(20, 21, 24);
+}
+
+/* Round divider: a tall golden line with a soft blur where one round ends and the next begins: between
+   the last tile and the first tile when they sit side by side, otherwise on the far-left edge. It reaches
+   above and below the cards. */
+
+.akct-slot.round-break::after,
+.akct-slot.round-break-left::before {
+  top: -12px;
+  bottom: calc(-1 * var(--akct-drop));
+  right: -3px;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 214, 102, 0),
+    #ffd666 18%,
+    #fff0b8 50%,
+    #ffd666 82%,
+    rgba(255, 214, 102, 0)
+  );
+  box-shadow:
+    0 0 6px 1px rgba(255, 214, 102, 0.85),
+    0 0 16px 4px rgba(255, 190, 60, 0.45);
+  opacity: 1;
+}
+
+/* Far-left version: drawn just inside the left edge of the first card */
+.akct-slot.round-break-left::before {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  left: 0;
+  right: auto;
+}
+
+/* On a group card the name leaves room for the count */
+.akct-slot.is-group .akct-name {
+  left: 48px;
+  right: 48px;
+}
