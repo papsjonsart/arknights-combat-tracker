@@ -3,7 +3,10 @@
   "title": "Arknights Combat Tracker",
   "description": "A simple combat tracker pinned to the top of the screen, styled after the Arknights deployment bar.",
   "version": "1.9.0",
-  "download": "https://github.com/papsjonsart/arknights-combat-tracker/releases/download/v1.0/arknights-combat-tracker.zip",
+"url": "https://github.com/papsjonsart/arknights-combat-tracker",
+"manifest": "https://github.com/papsjonsart/arknights-combat-tracker/releases/latest/download/module.json",
+"download": "https://github.com/papsjonsart/arknights-combat-tracker/releases/download/v1.9.0/module.zip",
+"authors": [{ "name": "PJons" }],
   "compatibility": {
     "minimum": "14",
     "verified": "14"
